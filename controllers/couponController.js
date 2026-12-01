@@ -285,14 +285,14 @@ const generateUniqueCouponCode = async () => {
 export const bulkGenerateReferralCoupons = async (req, res) => {
   try {
     // 1 October 2026 00:00 IST, inclusive
-    const startDate = new Date(
-      "2026-10-13T00:00:00+05:30"
-    );
+   const startDate = new Date(
+  "2026-12-01T00:00:00+05:30"
+);
 
-    // 1 November 2026 00:00 IST, exclusive
-    const endDate = new Date(
-      "2026-11-01T00:00:00+05:30"
-    );
+   const endDate = new Date(
+  "2027-01-01T00:00:00+05:30"
+);
+    
 
     const MIN_PURCHASE_AMOUNT = 2950;
 
@@ -528,9 +528,10 @@ export const bulkGenerateReferralCoupons = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Bulk coupon processing completed",
-      criteria: {
-        startDate: "01/10/2026 00:00 IST",
-        endDate: "31/10/2026 23:59:59 IST",
+      
+        criteria: {
+  startDate: "01/12/2026 00:00 IST",
+  endDate: "31/12/2026 23:59:59 IST",
         minimumPurchaseAmountExclusive: MIN_PURCHASE_AMOUNT,
         requiredStatus: "completed",
         purchaseRule:
@@ -562,8 +563,12 @@ export const bulkGenerateReferralCoupons = async (req, res) => {
 
 export const getGeneratedCoupons = async (req, res) => {
   try {
-    const startDate = new Date("2026-10-13T00:00:00+05:30");
-    const endDate = new Date("2026-11-01T00:00:00+05:30");
+   const startDate = new Date(
+  "2026-12-01T00:00:00+05:30"
+);
+   const endDate = new Date(
+  "2027-01-01T00:00:00+05:30"
+);
     const MIN_AMOUNT = 2950;
 
     // Only users who already have coupon codes.
