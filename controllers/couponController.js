@@ -285,13 +285,9 @@ const generateUniqueCouponCode = async () => {
 export const bulkGenerateReferralCoupons = async (req, res) => {
   try {
     // 1 October 2026 00:00 IST, inclusive
-   const startDate = new Date(
-  "2026-12-01T00:00:00+05:30"
-);
+const startDate = new Date("2026-12-01T00:00:00+05:30");
 
-   const endDate = new Date(
-  "2027-01-01T00:00:00+05:30"
-);
+const endDate = new Date("2027-01-11T00:00:00+05:30");
     
 
     const MIN_PURCHASE_AMOUNT = 2950;
@@ -531,7 +527,7 @@ export const bulkGenerateReferralCoupons = async (req, res) => {
       
         criteria: {
   startDate: "01/12/2026 00:00 IST",
-  endDate: "31/12/2026 23:59:59 IST",
+  endDate: "10/01/2027 23:59:59 IST",
         minimumPurchaseAmountExclusive: MIN_PURCHASE_AMOUNT,
         requiredStatus: "completed",
         purchaseRule:
@@ -567,7 +563,7 @@ export const getGeneratedCoupons = async (req, res) => {
   "2026-12-01T00:00:00+05:30"
 );
    const endDate = new Date(
-  "2027-01-01T00:00:00+05:30"
+  "2027-01-11T00:00:00+05:30"
 );
     const MIN_AMOUNT = 2950;
 
